@@ -1,0 +1,56 @@
+import 'package:collection/collection.dart';
+import 'package:json_annotation/json_annotation.dart';
+
+part 'user.g.dart';
+
+@JsonSerializable()
+class User {
+  num? id;
+  String? name;
+  String? email;
+  dynamic address;
+  dynamic city;
+  dynamic phone;
+  @JsonKey(name: 'email_verified')
+  bool? emailVerified;
+  String? image;
+
+  User({
+    this.id,
+    this.name,
+    this.email,
+    this.address,
+    this.city,
+    this.phone,
+    this.emailVerified,
+    this.image,
+  });
+
+  @override
+  String toString() {
+    return 'User(id: $id, name: $name, email: $email, address: $address, city: $city, phone: $phone, emailVerified: $emailVerified, image: $image)';
+  }
+
+  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UserToJson(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    if (other is! User) return false;
+    final mapEquals = const DeepCollectionEquality().equals;
+    return mapEquals(other.toJson(), toJson());
+  }
+
+  @override
+  int get hashCode =>
+      id.hashCode ^
+      name.hashCode ^
+      email.hashCode ^
+      address.hashCode ^
+      city.hashCode ^
+      phone.hashCode ^
+      emailVerified.hashCode ^
+      image.hashCode;
+}
